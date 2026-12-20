@@ -109,7 +109,7 @@ Outputs:
 pytest -q
 ```
 
-43 tests, about 11 seconds. They cover the workbook quirks, the clock-change handling of the weather join, the baseline lookup, the z-score arithmetic, and two end-to-end runs: one on synthetic counts with a planted low day, high day and outage, and one on the real sample through the CLI and all five charts. The tests need no network. `.github/workflows/tests.yml` is set up to run them on Python 3.11 and 3.13; that workflow has not run yet because the repository has not been pushed.
+43 tests, about 11 seconds. They cover the workbook quirks, the clock-change handling of the weather join, the baseline lookup, the z-score arithmetic, and two end-to-end runs: one on synthetic counts with a planted low day, high day and outage, and one on the real sample through the CLI and all five charts. The tests need no network. `.github/workflows/tests.yml` runs them on Python 3.11 and 3.13 on every push; both jobs passed on 20 December 2026.
 
 ## Results
 
