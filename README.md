@@ -66,7 +66,7 @@ For each station-day: `log((observed + 20) / (expected + 20))`, then a robust z-
 
 ## How to run
 
-Python 3.10 or newer.
+Python 3.11 or newer.
 
 ```bash
 python -m venv .venv
@@ -109,7 +109,7 @@ Outputs:
 pytest -q
 ```
 
-43 tests, about 11 seconds. They cover the workbook quirks, the clock-change handling of the weather join, the baseline lookup, the z-score arithmetic, and two end-to-end runs: one on synthetic counts with a planted low day, high day and outage, and one on the real sample through the CLI and all five charts. The tests need no network. `.github/workflows/tests.yml` runs them on Python 3.11 and 3.13 on every push; both jobs passed on 20 December 2026.
+43 tests, about 11 seconds. They cover the workbook quirks, the clock-change handling of the weather join, the baseline lookup, the z-score arithmetic, and two end-to-end runs: one on synthetic counts with a planted low day, high day and outage, and one on the real sample through the CLI and all five charts. The tests need no network. `.github/workflows/tests.yml` runs them on Python 3.11 and 3.15 on every push; both jobs passed on 20 December 2026.
 
 ## Results
 
@@ -189,8 +189,7 @@ The detector reliably catches a day that loses half its traffic or doubles it. I
 
 ## Not run yet
 
-- GitHub Actions workflow. Written, not executed. It needs the repository to be pushed to GitHub.
-- Python versions other than 3.13. Everything above ran on Python 3.13.9 on macOS with pandas 3.1, numpy 2.5 and scikit-learn 1.10. The package metadata allows 3.10+ and older pandas, but those were not tested.
+- Older dependency versions. The results above ran on Python 3.13.9 on macOS with pandas 3.1, numpy 2.5 and scikit-learn 1.10. The tests also pass on Python 3.11 and 3.15 in GitHub Actions. Older pandas was not tested.
 - Hyperparameter search. The gradient boosting settings (300 iterations, learning rate 0.1, 31 leaves) are scikit-learn defaults apart from the iteration count. No tuning was run.
 - Checking flagged dates against event records. No list of storms, strikes, demonstrations or roadworks was compared with the output. It needs such a list and an hour or two of manual work.
 

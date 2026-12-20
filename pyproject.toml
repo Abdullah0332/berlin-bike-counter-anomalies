@@ -7,7 +7,7 @@ name = "bikecounts"
 version = "0.1.0"
 description = "Anomaly detection on hourly bicycle counts from Berlin's permanent counting stations"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = "MIT"
 authors = [{ name = "Muhammad Abdullah Khan" }]
 dependencies = [
